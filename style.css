@@ -1,0 +1,170 @@
+/* ===== Fundo e aparência geral ===== */
+body {
+  margin: 0;
+  font-family: 'Trebuchet MS', Arial, sans-serif;
+  color: #fff;
+  overflow-x: hidden;
+  background-image: url('fundo.png');
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center;
+  transition: background 1s ease;
+}
+
+/* Efeito de relâmpago */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0);
+  z-index: 0;
+  pointer-events: none;
+  transition: background 0.2s;
+}
+
+/* ===== Cabeçalho ===== */
+header {
+  background: rgba(0, 0, 0, 0.7);
+  text-align: center;
+  padding: 15px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  animation: fadeIn 1.5s ease-in;
+}
+
+.logo {
+  width: 140px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.logo:hover {
+  transform: scale(1.1);
+}
+
+/* ===== Navegação ===== */
+nav ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin: 0;
+}
+
+nav ul li a {
+  color: #ffcc00;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+nav ul li a:hover {
+  color: #e63946;
+  text-shadow: 0 0 8px #e63946;
+}
+
+#btn-menu {
+  display: none;
+  background: none;
+  border: 2px solid #fff;
+  color: #fff;
+  font-size: 1.5em;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* ===== Seção principal ===== */
+main {
+  background: rgba(0, 0, 0, 0.6);
+  margin: 40px;
+  padding: 30px;
+  border-radius: 12px;
+  animation: zoomIn 1.5s ease;
+}
+
+.intro {
+  text-align: center;
+}
+
+h1 {
+  color: #ffcc00;
+  font-size: 2.2em;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+  animation: glow 2s infinite alternate;
+}
+
+p {
+  font-size: 1.1em;
+  line-height: 1.6;
+}
+
+/* ===== Botão modo caos ===== */
+#chaosBtn {
+  background: #e63946;
+  color: #fff;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 6px;
+  font-size: 1em;
+  margin-top: 20px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+#chaosBtn:hover {
+  background: #ffcc00;
+  color: #000;
+  transform: scale(1.1);
+}
+
+/* ===== Rodapé ===== */
+footer {
+  background: rgba(0, 0, 0, 0.85);
+  text-align: center;
+  padding: 15px;
+  font-size: 0.9em;
+}
+
+/* ===== Responsividade ===== */
+@media (max-width: 768px) {
+  nav ul {
+    display: none;
+    flex-direction: column;
+    background: rgba(0, 0, 0, 0.9);
+    position: absolute;
+    width: 100%;
+    left: 0;
+    top: 80px;
+  }
+
+  nav ul.show {
+    display: flex;
+  }
+
+  #btn-menu {
+    display: inline-block;
+  }
+
+  h1 {
+    font-size: 1.6em;
+  }
+}
+
+/* ===== Animações ===== */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes zoomIn {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px #ffcc00; }
+  to { text-shadow: 0 0 20px #e63946; }
+}
